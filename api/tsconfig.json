@@ -4,6 +4,8 @@
     "module": "nodenext",
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "skipLibCheck": true,
     "types": ["node"],
     "rootDir": "src",

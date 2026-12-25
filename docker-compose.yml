@@ -35,5 +35,16 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-brief}:${POSTGRES_PASSWORD:-local_dev_only}@db:5432/${POSTGRES_DB:-morning_brief}
+      PORT: 3001
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      import:
+        condition: service_completed_successfully
+
 volumes:
   db_data:
