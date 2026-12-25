@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-brief}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-morning_brief}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build: ./api
+    command: npm run migrate:up
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-brief}:${POSTGRES_PASSWORD:-local_dev_only}@db:5432/${POSTGRES_DB:-morning_brief}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  import:
+    build: ./importer
+    command: python import_prices.py /data/sample.csv
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-brief}:${POSTGRES_PASSWORD:-local_dev_only}@db:5432/${POSTGRES_DB:-morning_brief}
+    volumes:
+      - ./sample.csv:/data/sample.csv:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db_data:
