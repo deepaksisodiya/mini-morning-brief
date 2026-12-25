@@ -1,0 +1,274 @@
+/* Colour is kept for flags, so a coloured shape always means a rule was met. */
+:root {
+  --page: #e6ebf2;
+  --surface: #ffffff;
+  --ink: #17213a;
+  --ink-soft: #52607a;
+  --line: #c3ccda;
+  --critical: #b01e2e;
+  --caution: #f5b83d;
+  --info: #cfe0fb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-stretch: 85%;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+footer,
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+footer {
+  margin-top: 2rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  padding: 0.75rem 0;
+  margin-bottom: 1.25rem;
+}
+
+.site-name {
+  font-weight: 700;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-header a {
+  padding: 0.625rem 0;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.site-header a[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35rem;
+}
+
+.summary {
+  margin: 0.375rem 0 1.25rem;
+}
+
+.cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.price {
+  display: grid;
+  flex-shrink: 0;
+  align-content: start;
+  text-align: right;
+}
+
+.price strong {
+  font-size: 1.625rem;
+  line-height: 1;
+}
+
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.flag {
+  padding: 0.1875rem 0.625rem;
+  border-radius: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.flag-critical {
+  background: var(--critical);
+  color: #ffffff;
+}
+
+.flag-caution {
+  background: var(--caution);
+}
+
+.flag-info {
+  background: var(--info);
+}
+
+.track {
+  position: relative;
+  height: 1rem;
+  margin: 0.25rem 0.375rem 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+
+.track-range {
+  position: absolute;
+  top: 0.3125rem;
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+  background: var(--line);
+}
+
+.track-close {
+  position: absolute;
+  width: 0.375rem;
+  height: 100%;
+  margin-left: -0.1875rem;
+  border-radius: 0.1875rem;
+  background: var(--ink);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.facts div:nth-child(2) {
+  text-align: center;
+}
+
+.facts div:nth-child(3) {
+  text-align: right;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.facts dd {
+  font-weight: 600;
+}
+
+.stock-list {
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.stock-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.stock-list li + li {
+  border-top: 1px solid var(--page);
+}
+
+.stock-list form {
+  flex-shrink: 0;
+  max-width: 45%;
+  text-align: right;
+}
+
+.button {
+  display: inline-block;
+  min-width: 6rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.form-error {
+  margin-top: 0.375rem;
+  color: var(--critical);
+  font-size: 0.9375rem;
+}
+
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}

@@ -9,3 +9,5 @@ __pycache__/
 .vercel/
 .DS_Store
 .pytest_cache/
+*.tsbuildinfo
+next-env.d.ts
