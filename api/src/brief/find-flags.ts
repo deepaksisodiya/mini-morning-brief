@@ -1,4 +1,4 @@
-import type { Facts, Flag } from './brief.types';
+import type { Facts, Flag } from './brief.types.js';
 
 const LARGE_MOVE_PERCENT = 5;
 const NOTABLE_MOVE_PERCENT = 2;

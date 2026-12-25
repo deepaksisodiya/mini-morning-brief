@@ -1,7 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { describe, expect, it } from 'vitest';
-import { ParseOptionalDatePipe } from './parse-date.pipe';
-import { ParseSymbolPipe } from './parse-symbol.pipe';
+import { ParseOptionalDatePipe } from './parse-date.pipe.js';
+import { ParseSymbolPipe } from './parse-symbol.pipe.js';
 
 describe('ParseSymbolPipe', () => {
   const pipe = new ParseSymbolPipe();

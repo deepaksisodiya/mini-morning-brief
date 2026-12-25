@@ -1,4 +1,4 @@
-import type { DailyPrice, Facts } from './brief.types';
+import type { DailyPrice, Facts } from './brief.types.js';
 
 /** `previousDays` are the 20 trading days before `today`, oldest first. */
 export function calculateFacts(today: DailyPrice, previousDays: DailyPrice[]): Facts {

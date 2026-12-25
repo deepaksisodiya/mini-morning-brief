@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Facts } from './brief.types';
-import { findFlags } from './find-flags';
+import type { Facts } from './brief.types.js';
+import { findFlags } from './find-flags.js';
 
 const quietDay: Facts = {
   closePaise: 10_000,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { DailyPrice, Stock } from './brief.types';
-import { buildBrief } from './build-brief';
+import type { DailyPrice, Stock } from './brief.types.js';
+import { buildBrief } from './build-brief.js';
 
 const BRIEF_DATE = '2026-01-31';
 

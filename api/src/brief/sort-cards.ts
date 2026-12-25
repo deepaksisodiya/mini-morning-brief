@@ -1,4 +1,4 @@
-import type { BriefCard, FlagLevel } from './brief.types';
+import type { BriefCard, FlagLevel } from './brief.types.js';
 
 const LEVEL_RANK: Record<FlagLevel, number> = { critical: 0, caution: 1, info: 2 };
 const NO_FLAGS_RANK = 3;

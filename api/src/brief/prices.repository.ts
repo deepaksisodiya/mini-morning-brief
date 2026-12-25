@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { DatabaseService } from '../database/database.service';
-import type { DailyPrice } from './brief.types';
+import { DatabaseService } from '../database/database.service.js';
+import type { DailyPrice } from './brief.types.js';
 
 interface PriceRecord {
   symbol: string;

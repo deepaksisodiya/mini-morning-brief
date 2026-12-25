@@ -1,7 +1,7 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { ParseOptionalDatePipe } from '../common/parse-date.pipe';
-import type { BriefResponse } from './brief.response';
-import { BriefService } from './brief.service';
+import { ParseOptionalDatePipe } from '../common/parse-date.pipe.js';
+import type { BriefResponse } from './brief.response.js';
+import { BriefService } from './brief.service.js';
 
 @Controller('brief')
 export class BriefController {

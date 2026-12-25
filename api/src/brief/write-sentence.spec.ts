@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { writeSentence } from './write-sentence';
+import { writeSentence } from './write-sentence.js';
 
 const sentence = (dayChangePercent: number) =>
   writeSentence('ALPHAENG', {

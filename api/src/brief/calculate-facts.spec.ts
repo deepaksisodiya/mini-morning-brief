@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { DailyPrice } from './brief.types';
-import { calculateFacts } from './calculate-facts';
+import type { DailyPrice } from './brief.types.js';
+import { calculateFacts } from './calculate-facts.js';
 
 const day = (closePaise: number, volume = 100): DailyPrice => ({
   date: '2026-12-01',

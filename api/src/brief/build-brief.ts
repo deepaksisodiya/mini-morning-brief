@@ -1,8 +1,8 @@
-import type { BriefCard, Stock } from './brief.types';
-import { calculateFacts } from './calculate-facts';
-import { findFlags } from './find-flags';
-import { sortCards } from './sort-cards';
-import { writeSentence } from './write-sentence';
+import type { BriefCard, Stock } from './brief.types.js';
+import { calculateFacts } from './calculate-facts.js';
+import { findFlags } from './find-flags.js';
+import { sortCards } from './sort-cards.js';
+import { writeSentence } from './write-sentence.js';
 
 const PREVIOUS_DAYS = 20;
 

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { DatabaseService } from '../database/database.service';
-import type { Instrument } from '../instruments/instruments.repository';
+import { DatabaseService } from '../database/database.service.js';
+import type { Instrument } from '../instruments/instruments.repository.js';
 
 @Injectable()
 export class WatchlistRepository {

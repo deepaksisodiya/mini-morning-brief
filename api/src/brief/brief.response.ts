@@ -1,4 +1,4 @@
-import type { BriefCard, Facts } from './brief.types';
+import type { BriefCard, Facts } from './brief.types.js';
 
 /** Prices are in rupees here. Paise are an internal detail of the engine. */
 export interface FactsResponse {

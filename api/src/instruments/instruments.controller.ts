@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { type Instrument, InstrumentsRepository } from './instruments.repository';
+import { type Instrument, InstrumentsRepository } from './instruments.repository.js';
 
 @Controller('instruments')
 export class InstrumentsController {

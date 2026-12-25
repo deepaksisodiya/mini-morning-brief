@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { WatchlistModule } from '../watchlist/watchlist.module';
-import { BriefController } from './brief.controller';
-import { BriefService } from './brief.service';
-import { PricesRepository } from './prices.repository';
+import { WatchlistModule } from '../watchlist/watchlist.module.js';
+import { BriefController } from './brief.controller.js';
+import { BriefService } from './brief.service.js';
+import { PricesRepository } from './prices.repository.js';
 
 @Module({
   imports: [WatchlistModule],

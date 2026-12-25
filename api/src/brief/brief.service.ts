@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { WatchlistRepository } from '../watchlist/watchlist.repository';
-import { type BriefResponse, toCardResponse } from './brief.response';
-import { buildBrief } from './build-brief';
-import { PricesRepository } from './prices.repository';
+import { WatchlistRepository } from '../watchlist/watchlist.repository.js';
+import { type BriefResponse, toCardResponse } from './brief.response.js';
+import { buildBrief } from './build-brief.js';
+import { PricesRepository } from './prices.repository.js';
 
 @Injectable()
 export class BriefService {

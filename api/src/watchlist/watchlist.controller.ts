@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Post } from '@nestjs/common';
-import { ParseSymbolPipe } from '../common/parse-symbol.pipe';
-import type { Instrument } from '../instruments/instruments.repository';
-import { WatchlistService } from './watchlist.service';
+import { ParseSymbolPipe } from '../common/parse-symbol.pipe.js';
+import type { Instrument } from '../instruments/instruments.repository.js';
+import { WatchlistService } from './watchlist.service.js';
 
 @Controller('watchlist')
 export class WatchlistController {

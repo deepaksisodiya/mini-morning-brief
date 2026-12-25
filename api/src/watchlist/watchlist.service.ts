@@ -1,6 +1,6 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import { type Instrument, InstrumentsRepository } from '../instruments/instruments.repository';
-import { WatchlistRepository } from './watchlist.repository';
+import { type Instrument, InstrumentsRepository } from '../instruments/instruments.repository.js';
+import { WatchlistRepository } from './watchlist.repository.js';
 
 @Injectable()
 export class WatchlistService {

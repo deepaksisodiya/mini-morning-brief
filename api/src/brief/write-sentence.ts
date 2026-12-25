@@ -1,4 +1,4 @@
-import type { Facts } from './brief.types';
+import type { Facts } from './brief.types.js';
 
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
